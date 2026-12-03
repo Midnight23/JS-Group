@@ -1,7 +1,6 @@
 ## Mars Weather Station
 
 Josh Shears
-Tauheed Cyrus Ali
 Praise Olaniyi
 
 ## Description
