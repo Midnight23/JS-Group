@@ -196,12 +196,16 @@ function initializeComparison() {
   const period = document.getElementById("mars-period");
   const status = document.getElementById("comparison-status");
   const errorMessage = document.getElementById("comparison-error");
+  const previewTitle = document.getElementById("preview-title");
+  const comparisonState = document.getElementById("comparison-state");
   let latestRequest = 0;
 
   async function loadComparison() {
     const requestId = ++latestRequest;
     const count = Number(period.value);
     setText(status, "Loading Mars weather data...");
+    setText(previewTitle, "Loading Mars weather...");
+    setText(comparisonState, "LOADING");
     errorMessage.hidden = true;
     setText(errorMessage, "");
     setText(document.getElementById("mars-temperature"), "--");
@@ -229,6 +233,8 @@ function initializeComparison() {
         document.getElementById("mars-temperature-note"),
         `Average high · ${sols.length} sols`,
       );
+      setText(previewTitle, "Waiting for Earth weather data");
+      setText(comparisonState, "EARTH DATA NEEDED");
       setText(
         status,
         "Mars data loaded. Earth weather needs a separate data source.",
@@ -238,6 +244,8 @@ function initializeComparison() {
         return;
       }
       setText(status, "Mars weather could not be loaded.");
+      setText(previewTitle, "Mars weather unavailable");
+      setText(comparisonState, "ERROR");
       setText(errorMessage, error instanceof Error ? error.message : String(error));
       errorMessage.hidden = false;
     }
