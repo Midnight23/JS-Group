@@ -1,0 +1,141 @@
+<!-- Praise Olaniyi -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <title>Mars Weather Station | Earth Comparison</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="mars-weather.html" aria-label="Mars Weather Station home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>Mars Weather <strong>Station</strong></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="mars-weather.html">Sol report</a>
+          <a class="active" href="compare.html" aria-current="page">Earth comparison</a>
+        </nav>
+        <span class="mission-tag"><span class="status-dot"></span> MSL · CURIOSITY</span>
+      </header>
+
+      <main>
+        <section class="comparison-hero">
+          <p class="eyebrow">TWO PLANETS <span>·</span> ONE ATMOSPHERE APART</p>
+          <h1>Put the weather<br /><span>in perspective.</span></h1>
+          <p class="hero-description">
+            Choose an Earth location and a Martian report period to set up a
+            side-by-side comparison.
+          </p>
+        </section>
+
+        <section class="comparison-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">COMPARISON SETUP</p>
+              <h2>Choose your conditions</h2>
+            </div>
+            <p class="section-note">Your choices will shape the comparison view</p>
+          </div>
+
+          <form class="comparison-form" action="compare.html" method="get">
+            <fieldset class="planet-choice">
+              <legend><span class="step-number">01</span> EARTH LOCATION</legend>
+              <div class="field-group">
+                <label for="earth-location">City or region</label>
+                <input
+                  id="earth-location"
+                  name="earth-location"
+                  type="text"
+                  placeholder="e.g. Toronto, Canada"
+                  autocomplete="address-level2"
+                />
+                <span class="field-hint">Enter a place to compare with Gale Crater.</span>
+              </div>
+              <div class="field-group">
+                <label for="earth-season">Season</label>
+                <select id="earth-season" name="earth-season">
+                  <option value="" selected>Select a season</option>
+                  <option value="spring">Spring</option>
+                  <option value="summer">Summer</option>
+                  <option value="autumn">Autumn</option>
+                  <option value="winter">Winter</option>
+                </select>
+              </div>
+              <div class="planet-label earth-label">
+                <span class="earth-symbol" aria-hidden="true">◉</span>
+                <span>EARTH<small>YOUR SELECTED LOCATION</small></span>
+              </div>
+            </fieldset>
+
+            <div class="versus" aria-hidden="true"><span>VS</span></div>
+
+            <fieldset class="planet-choice mars-choice">
+              <legend><span class="step-number">02</span> MARS LOCATION</legend>
+              <div class="field-group">
+                <label for="mars-location">Rover station</label>
+                <select id="mars-location" name="mars-location">
+                  <option value="gale" selected>Gale Crater · Curiosity</option>
+                </select>
+                <span class="field-hint">Weather observations from NASA's MSL rover.</span>
+              </div>
+              <div class="field-group">
+                <label for="mars-period">Report period</label>
+                <select id="mars-period" name="mars-period">
+                  <option value="7" selected>Past 7 sols</option>
+                  <option value="5">Past 5 sols</option>
+                  <option value="3">Past 3 sols</option>
+                </select>
+              </div>
+              <div class="planet-label mars-label">
+                <span class="mars-symbol" aria-hidden="true"></span>
+                <span>MARS<small>GALE CRATER · 04°35′S</small></span>
+              </div>
+            </fieldset>
+
+            <div class="form-actions">
+              <p>Weather data will be shown here once the API is connected.</p>
+              <button class="button button-primary" type="submit">
+                Prepare comparison <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+          </form>
+
+          <section class="comparison-preview" aria-labelledby="preview-title">
+            <div class="preview-heading">
+              <div>
+                <p class="eyebrow">SIDE-BY-SIDE VIEW</p>
+                <h2 id="preview-title">Worlds, waiting to compare</h2>
+              </div>
+              <span class="data-badge"><span class="status-dot"></span> AWAITING SELECTION</span>
+            </div>
+            <div class="comparison-columns">
+              <div class="comparison-column">
+                <span class="column-planet earth-symbol" aria-hidden="true">◉</span>
+                <span class="column-title">EARTH</span>
+                <strong>--<small>°</small></strong>
+                <span class="column-note">Temperature</span>
+              </div>
+              <div class="comparison-divider"><span>≠</span></div>
+              <div class="comparison-column">
+                <span class="column-planet mars-symbol" aria-hidden="true"></span>
+                <span class="column-title">MARS</span>
+                <strong>--<small>°</small></strong>
+                <span class="column-note">Temperature</span>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>MARS WEATHER STATION</span>
+        <span>Curiosity Rover · Gale Crater</span>
+        <a href="https://mars.nasa.gov/msl/weather/" target="_blank" rel="noreferrer">
+          NASA mission information <span aria-hidden="true">↗</span>
+        </a>
+      </footer>
+    </div>
+  </body>
+</html>
