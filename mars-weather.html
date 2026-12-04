@@ -3,6 +3,8 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Mars Weather Station | Sol Report</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -47,7 +49,7 @@
             <p class="section-note">Weather observations from Gale Crater</p>
           </div>
 
-          <form class="filter-panel" action="mars-weather.html" method="get">
+          <form id="weather-filters" class="filter-panel" action="mars-weather.html" method="get">
             <div class="field-group">
               <label for="sol-range">Report period</label>
               <select id="sol-range" name="sol-range">
@@ -74,24 +76,24 @@
                 <span class="card-label">AIR TEMPERATURE</span>
                 <span class="card-icon" aria-hidden="true">°</span>
               </div>
-              <p class="metric-placeholder">--<span>°C</span></p>
-              <p class="card-footnote">High and low readings will appear here</p>
+              <p class="metric-placeholder" id="air-summary">--</p>
+              <p class="card-footnote">Latest sol · high / low</p>
             </article>
             <article class="weather-card">
               <div class="card-topline">
-                <span class="card-label">WIND</span>
-                <span class="card-icon wind-icon" aria-hidden="true">↗</span>
+                <span class="card-label">GROUND TEMPERATURE</span>
+                <span class="card-icon" aria-hidden="true">°</span>
               </div>
-              <p class="metric-placeholder">--<span> m/s</span></p>
-              <p class="card-footnote">Speed and direction</p>
+              <p class="metric-placeholder" id="ground-summary">--</p>
+              <p class="card-footnote">Latest sol · high / low</p>
             </article>
             <article class="weather-card">
               <div class="card-topline">
-                <span class="card-label">PRESSURE</span>
+                <span class="card-label">AVERAGE PRESSURE</span>
                 <span class="card-icon" aria-hidden="true">⌁</span>
               </div>
-              <p class="metric-placeholder">--<span> Pa</span></p>
-              <p class="card-footnote">Atmospheric pressure</p>
+              <p class="metric-placeholder" id="pressure-summary">--</p>
+              <p class="card-footnote" id="pressure-trend">Across the selected sols · Pa</p>
             </article>
           </div>
 
@@ -101,20 +103,16 @@
                 <p class="eyebrow">OBSERVATION LOG</p>
                 <h3 id="timeline-title">The last seven sols</h3>
               </div>
-              <span class="data-badge"><span class="status-dot"></span> DATA PENDING</span>
+              <span class="data-badge">
+                <span class="status-dot"></span>
+                <span id="data-state">LOADING</span>
+              </span>
             </div>
-            <div class="sol-list" aria-label="Seven most recent sols">
-              <div class="sol-item"><span>SOL 01</span><strong>—</strong><i></i></div>
-              <div class="sol-item"><span>SOL 02</span><strong>—</strong><i></i></div>
-              <div class="sol-item"><span>SOL 03</span><strong>—</strong><i></i></div>
-              <div class="sol-item"><span>SOL 04</span><strong>—</strong><i></i></div>
-              <div class="sol-item"><span>SOL 05</span><strong>—</strong><i></i></div>
-              <div class="sol-item"><span>SOL 06</span><strong>—</strong><i></i></div>
-              <div class="sol-item"><span>SOL 07</span><strong>—</strong><i></i></div>
-            </div>
-            <p class="timeline-help">
-              Connect the NASA Mars weather feed to populate this report.
+            <div class="sol-list" id="sol-list" aria-label="Recent sol weather observations"></div>
+            <p class="timeline-help" id="weather-status" role="status" aria-live="polite">
+              Loading NASA weather data...
             </p>
+            <p class="weather-error" id="weather-error" role="alert" hidden></p>
           </section>
         </section>
       </main>
@@ -127,5 +125,6 @@
         </a>
       </footer>
     </div>
+    <script type="module" src="app.js"></script>
   </body>
 </html>

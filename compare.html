@@ -3,6 +3,8 @@
 <!DOCTYPE html>
 <html lang="en">
   <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Mars Weather Station | Earth Comparison</title>
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -39,7 +41,7 @@
             <p class="section-note">Your choices will shape the comparison view</p>
           </div>
 
-          <form class="comparison-form" action="compare.html" method="get">
+          <form id="comparison-form" class="comparison-form" action="compare.html" method="get">
             <fieldset class="planet-choice">
               <legend><span class="step-number">01</span> EARTH LOCATION</legend>
               <div class="field-group">
@@ -95,11 +97,14 @@
             </fieldset>
 
             <div class="form-actions">
-              <p>Weather data will be shown here once the API is connected.</p>
+              <p id="comparison-status" role="status" aria-live="polite">
+                Loading Mars data. Earth weather needs a separate data source.
+              </p>
               <button class="button button-primary" type="submit">
                 Prepare comparison <span aria-hidden="true">↗</span>
               </button>
             </div>
+            <p class="weather-error" id="comparison-error" role="alert" hidden></p>
           </form>
 
           <section class="comparison-preview" aria-labelledby="preview-title">
@@ -115,14 +120,14 @@
                 <span class="column-planet earth-symbol" aria-hidden="true">◉</span>
                 <span class="column-title">EARTH</span>
                 <strong>--<small>°</small></strong>
-                <span class="column-note">Temperature</span>
+                <span class="column-note">Earth weather needs a separate data source</span>
               </div>
               <div class="comparison-divider"><span>≠</span></div>
               <div class="comparison-column">
                 <span class="column-planet mars-symbol" aria-hidden="true"></span>
                 <span class="column-title">MARS</span>
-                <strong>--<small>°</small></strong>
-                <span class="column-note">Temperature</span>
+                <strong><span id="mars-temperature">--</span><small>°C</small></strong>
+                <span class="column-note" id="mars-temperature-note">Average high</span>
               </div>
             </div>
           </section>
@@ -137,5 +142,6 @@
         </a>
       </footer>
     </div>
+    <script type="module" src="app.js"></script>
   </body>
 </html>

@@ -1,5 +1,7 @@
 /* Praise Olaniyi */
 
+/* Praise Olaniyi */
+
 * {
   box-sizing: border-box;
 }
@@ -306,30 +308,47 @@ h3 {
 }
 
 .sol-list {
-  display: flex;
-  gap: 10px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
 }
 
 .sol-item {
-  min-height: 80px;
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 10px;
+  padding: 14px;
   border: 1px solid #383838;
   background-color: #292929;
 }
 
-.sol-item span,
+.sol-item h4 {
+  margin: 0 0 5px;
+  font-size: 15px;
+}
+
+.sol-item .sol-date {
+  margin: 0 0 10px;
+  color: #b7b7b7;
+  font-size: 11px;
+}
+
+.sol-item .sol-detail {
+  margin: 6px 0;
+  color: #d0d0d0;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.sol-item .sol-daylight {
+  color: #999999;
+}
+
 .column-title {
   color: #b7b7b7;
   font-size: 10px;
 }
 
-.sol-item strong {
-  font-size: 20px;
-  font-weight: normal;
+.weather-error {
+  color: #ff9a85;
+  font-size: 12px;
 }
 
 .site-footer {
@@ -541,9 +560,12 @@ h3 {
   }
 
   .filter-panel,
-  .weather-grid,
-  .sol-list {
+  .weather-grid {
     flex-direction: column;
+  }
+
+  .sol-list {
+    grid-template-columns: 1fr;
   }
 
   .planet-choice {

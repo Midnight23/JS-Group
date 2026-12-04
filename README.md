@@ -41,3 +41,19 @@ https://mars.nasa.gov/rss/api/?feed=weather&category=msl&feedtype=json
 
 o Documentation:
 mars.nasa.gov/msl/weather
+
+## Run locally
+
+Run `mars-weather.html` with the VS Code Live Server extension, or serve this
+folder over localhost because the pages use JavaScript modules:
+
+1. Open the project folder in VS Code.
+2. Right-click `mars-weather.html` and choose **Open with Live Server**.
+
+Alternatively, if Python is installed:
+
+1. Open a terminal in the project folder.
+2. Run `python -m http.server 8000`.
+3. Open `http://localhost:8000/mars-weather.html`.
+
+The Earth comparison page is available at `http://localhost:8000/compare.html`.
