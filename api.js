@@ -3,6 +3,9 @@
 const API_URL =
   "https://mars.nasa.gov/rss/api/?feed=weather&category=msl&feedtype=json";
 
+const EARTH_API_URL =
+  "https://historical-forecast-api.open-meteo.com/v1/forecast?latitude=43.7243&longitude=-79.6055&daily=temperature_2m_max,temperature_2m_min&timezone=auto";
+
 function toNumber(value) {
   if (value === undefined || value === null || value === "--" || value === "") {
     return null;
@@ -69,5 +72,36 @@ export async function fetchMarsWeather(count = 7) {
       .slice(0, count);
   } catch (error) {
     throw new Error(`Could not load Mars weather: ${error.message}`);
+  }
+}
+
+//If want date range, put in ("2026-08-19", "2026-08-25") or for single day ("2026-08-19", "2026-08-19") replace with dates wanted
+export async function fetchEarthWeather(startDate, endDate) {
+  try {
+    if (!startDate || !endDate) {
+      throw new Error("A start and end date are needed");
+    }
+    const response = await fetch(
+      `${EARTH_API_URL}&start_date=${startDate}&end_date=${endDate}`,
+    );
+    if (!response.ok) {
+      throw new Error(`Request failed: ${response.status}`);
+    }
+    const data = await response.json();
+    if (!data.daily || !data.daily.time) {
+      throw new Error("No Earth weather data returned");
+    }
+
+    const days = [];
+    for (let i = 0; i < data.daily.time.length; i++) {
+      days.push({
+        date: data.daily.time[i],
+        earthHigh: toNumber(data.daily.temperature_2m_max[i]),
+        earthLow: toNumber(data.daily.temperature_2m_min[i]),
+      });
+    }
+    return days;
+  } catch (error) {
+    throw new Error(`Could not load Earth weather: ${error.message}`);
   }
 }
