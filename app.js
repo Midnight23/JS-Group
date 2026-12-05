@@ -1,6 +1,6 @@
 // Praise Olaniyi
 
-import { fetchMarsWeather } from "./api.js";
+import { fetchEarthWeather, fetchMarsWeather } from "./api.js";
 
 function setText(element, value) {
   if (element) {
@@ -198,18 +198,28 @@ function initializeComparison() {
   const errorMessage = document.getElementById("comparison-error");
   const previewTitle = document.getElementById("preview-title");
   const comparisonState = document.getElementById("comparison-state");
+  const earthDateRange = document.getElementById("earth-date-range");
   let latestRequest = 0;
 
   async function loadComparison() {
     const requestId = ++latestRequest;
     const count = Number(period.value);
+    let matchingDates = [];
+    let startDate;
+    let endDate;
+
     setText(status, "Loading Mars weather data...");
-    setText(previewTitle, "Loading Mars weather...");
+    setText(previewTitle, "Preparing matched weather data...");
     setText(comparisonState, "LOADING");
     errorMessage.hidden = true;
     setText(errorMessage, "");
+    setText(document.getElementById("earth-temperature"), "--");
+    setText(document.getElementById("earth-temperature-note"), "Average high");
     setText(document.getElementById("mars-temperature"), "--");
     setText(document.getElementById("mars-temperature-note"), "Average high");
+    if (earthDateRange) {
+      earthDateRange.value = "Waiting for Mars dates";
+    }
 
     try {
       if (![3, 5, 7].includes(count)) {
@@ -224,6 +234,16 @@ function initializeComparison() {
         throw new Error("NASA returned no weather data.");
       }
 
+      matchingDates = sols
+        .map((sol) => sol.earthDate)
+        .filter(Boolean)
+        .sort();
+      if (matchingDates.length === 0) {
+        throw new Error("Mars observations did not include Earth dates.");
+      }
+
+      startDate = matchingDates[0];
+      endDate = matchingDates[matchingDates.length - 1];
       const averageHigh = average(sols.map((sol) => sol.airHigh));
       setText(
         document.getElementById("mars-temperature"),
@@ -233,12 +253,6 @@ function initializeComparison() {
         document.getElementById("mars-temperature-note"),
         `Average high · ${sols.length} sols`,
       );
-      setText(previewTitle, "Waiting for Earth weather data");
-      setText(comparisonState, "EARTH DATA NEEDED");
-      setText(
-        status,
-        "Mars data loaded. Earth weather needs a separate data source.",
-      );
     } catch (error) {
       if (requestId !== latestRequest) {
         return;
@@ -246,6 +260,71 @@ function initializeComparison() {
       setText(status, "Mars weather could not be loaded.");
       setText(previewTitle, "Mars weather unavailable");
       setText(comparisonState, "ERROR");
+      setText(errorMessage, error instanceof Error ? error.message : String(error));
+      errorMessage.hidden = false;
+      return;
+    }
+
+    if (requestId !== latestRequest) {
+      return;
+    }
+    if (earthDateRange) {
+      earthDateRange.value = `${startDate} to ${endDate}`;
+    }
+    setText(status, "Loading historical Earth weather for the matching dates...");
+
+    try {
+      const earthDays = await fetchEarthWeather(startDate, endDate);
+      if (requestId !== latestRequest) {
+        return;
+      }
+
+      const matchingEarthDays = earthDays.filter((day) =>
+        matchingDates.includes(day.date),
+      );
+      const averageEarthHigh = average(
+        matchingEarthDays.map((day) => day.earthHigh),
+      );
+      const averageEarthLow = average(
+        matchingEarthDays.map((day) => day.earthLow),
+      );
+      if (averageEarthHigh === null) {
+        throw new Error("Earth weather returned no matching temperature data.");
+      }
+
+      setText(
+        document.getElementById("earth-temperature"),
+        formatTemperature(averageEarthHigh, "C"),
+      );
+      const lowText =
+        averageEarthLow === null
+          ? "low unavailable"
+          : `low ${formatTemperature(averageEarthLow, "C")}°C`;
+      setText(
+        document.getElementById("earth-temperature-note"),
+        `Average high · ${lowText} · ${matchingEarthDays.length} days`,
+      );
+      setText(
+        previewTitle,
+        `Average highs · ${matchingEarthDays.length} matching days`,
+      );
+      setText(comparisonState, "DATA LOADED");
+      setText(
+        status,
+        `Showing Toronto-area Earth weather and Mars observations from ${startDate} to ${endDate}.`,
+      );
+    } catch (error) {
+      if (requestId !== latestRequest) {
+        return;
+      }
+      setText(status, "Mars data loaded, but Earth weather could not be loaded.");
+      setText(document.getElementById("earth-temperature"), "--");
+      setText(
+        document.getElementById("earth-temperature-note"),
+        "Earth weather unavailable",
+      );
+      setText(previewTitle, "Earth weather unavailable");
+      setText(comparisonState, "EARTH ERROR");
       setText(errorMessage, error instanceof Error ? error.message : String(error));
       errorMessage.hidden = false;
     }

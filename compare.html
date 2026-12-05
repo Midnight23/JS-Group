@@ -27,8 +27,8 @@
           <p class="eyebrow">TWO PLANETS <span>·</span> ONE ATMOSPHERE APART</p>
           <h1>Put the weather<br /><span>in perspective.</span></h1>
           <p class="hero-description">
-            Choose an Earth location and a Martian report period to set up a
-            side-by-side comparison.
+            Compare a Martian report period with historical Earth weather for
+            the Toronto area on the same dates.
           </p>
         </section>
 
@@ -38,36 +38,37 @@
               <p class="eyebrow">COMPARISON SETUP</p>
               <h2>Choose your conditions</h2>
             </div>
-            <p class="section-note">Your choices will shape the comparison view</p>
+            <p class="section-note">Earth weather uses the matching calendar dates</p>
           </div>
 
           <form id="comparison-form" class="comparison-form" action="compare.html" method="get">
             <fieldset class="planet-choice">
               <legend><span class="step-number">01</span> EARTH LOCATION</legend>
               <div class="field-group">
-                <label for="earth-location">City or region</label>
+                <label for="earth-location">Earth location</label>
                 <input
                   id="earth-location"
                   name="earth-location"
                   type="text"
-                  placeholder="e.g. Toronto, Canada"
-                  autocomplete="address-level2"
+                  value="Toronto area, Ontario"
+                  readonly
                 />
-                <span class="field-hint">Enter a place to compare with Gale Crater.</span>
+                <span class="field-hint">The current API uses fixed Toronto-area coordinates.</span>
               </div>
               <div class="field-group">
-                <label for="earth-season">Season</label>
-                <select id="earth-season" name="earth-season">
-                  <option value="" selected>Select a season</option>
-                  <option value="spring">Spring</option>
-                  <option value="summer">Summer</option>
-                  <option value="autumn">Autumn</option>
-                  <option value="winter">Winter</option>
-                </select>
+                <label for="earth-date-range">Matching Earth dates</label>
+                <input
+                  id="earth-date-range"
+                  name="earth-date-range"
+                  type="text"
+                  value="Waiting for Mars dates"
+                  readonly
+                />
+                <span class="field-hint">Dates come from the selected Mars observations.</span>
               </div>
               <div class="planet-label earth-label">
                 <span class="earth-symbol" aria-hidden="true">◉</span>
-                <span>EARTH<small>YOUR SELECTED LOCATION</small></span>
+                <span>EARTH<small>TORONTO AREA</small></span>
               </div>
             </fieldset>
 
@@ -98,7 +99,7 @@
 
             <div class="form-actions">
               <p id="comparison-status" role="status" aria-live="polite">
-                Loading Mars data. Earth weather needs a separate data source.
+                Loading Mars weather data...
               </p>
               <button class="button button-primary" type="submit">
                 Prepare comparison <span aria-hidden="true">↗</span>
@@ -121,9 +122,9 @@
             <div class="comparison-columns">
               <div class="comparison-column">
                 <span class="column-planet earth-symbol" aria-hidden="true">◉</span>
-                <span class="column-title">EARTH</span>
-                <strong>--<small>°</small></strong>
-                <span class="column-note">Earth weather needs a separate data source</span>
+                <span class="column-title">EARTH · TORONTO AREA</span>
+                <strong><span id="earth-temperature">--</span><small>°C</small></strong>
+                <span class="column-note" id="earth-temperature-note">Average high</span>
               </div>
               <div class="comparison-divider"><span>≠</span></div>
               <div class="comparison-column">
