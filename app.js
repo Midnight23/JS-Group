@@ -6,7 +6,20 @@ const SAVED_SOLS_KEY = "mars-weather-saved-sols";
 
 class WeatherReport {
   constructor(sol) {
-    Object.assign(this, sol);
+    this.sol = sol.sol;
+    this.earthDate = sol.earthDate;
+    this.airHigh = sol.airHigh;
+    this.airLow = sol.airLow;
+    this.groundHigh = sol.groundHigh;
+    this.groundLow = sol.groundLow;
+    this.pressure = sol.pressure;
+    this.pressureTrend = sol.pressureTrend;
+    this.sky = sol.sky;
+    this.uv = sol.uv;
+    this.month = sol.month;
+    this.sunrise = sol.sunrise;
+    this.sunset = sol.sunset;
+    this.daylight = sol.daylight;
   }
 
   getTitle() {
@@ -15,6 +28,10 @@ class WeatherReport {
 }
 
 class SavedMarsReport extends WeatherReport {
+  constructor(sol) {
+    super(sol);
+  }
+
   getTitle() {
     return `${super.getTitle()} · saved`;
   }
@@ -124,7 +141,7 @@ function renderSols(list, sols, unit, savedSols) {
     const saveButton = document.createElement("button");
     saveButton.className = "button save-sol-button";
     saveButton.type = "button";
-    saveButton.dataset.solId = String(sol.sol);
+    saveButton.setAttribute("data-sol-id", String(sol.sol));
     saveButton.textContent = isSaved ? "Saved" : "Save sol";
     saveButton.disabled = isSaved;
     card.appendChild(saveButton);
@@ -171,7 +188,7 @@ function renderSavedSols(list, savedSols, unit, count, status) {
     const removeButton = document.createElement("button");
     removeButton.className = "button remove-sol-button";
     removeButton.type = "button";
-    removeButton.dataset.solId = String(report.sol);
+    removeButton.setAttribute("data-sol-id", String(report.sol));
     removeButton.textContent = "Remove";
     card.appendChild(removeButton);
 
@@ -210,7 +227,6 @@ function initializeDashboard() {
   const savedStatus = document.getElementById("saved-status");
   let currentSols = [];
   let savedSols = [];
-  let latestRequest = 0;
 
   try {
     savedSols = getSavedSols();
@@ -231,7 +247,6 @@ function initializeDashboard() {
   }
 
   async function loadWeather() {
-    const requestId = ++latestRequest;
     const count = Number(period.value);
     const unit = unitSelect.value === "fahrenheit" ? "F" : "C";
 
@@ -251,9 +266,6 @@ function initializeDashboard() {
       }
 
       const sols = await fetchMarsWeather(count);
-      if (requestId !== latestRequest) {
-        return;
-      }
       if (sols.length === 0) {
         throw new Error("NASA returned no weather data.");
       }
@@ -285,9 +297,6 @@ function initializeDashboard() {
       setText(document.getElementById("data-state"), "DATA LOADED");
       renderSols(list, sols, unit, savedSols);
     } catch (error) {
-      if (requestId !== latestRequest) {
-        return;
-      }
       showDashboardError(
         error instanceof Error ? error.message : String(error),
         list,
@@ -303,12 +312,12 @@ function initializeDashboard() {
   form.addEventListener("change", loadWeather);
 
   list.addEventListener("click", (event) => {
-    const button = event.target.closest(".save-sol-button");
-    if (!button) {
+    const button = event.target;
+    if (!button.classList.contains("save-sol-button")) {
       return;
     }
 
-    const solId = Number(button.dataset.solId);
+    const solId = Number(button.getAttribute("data-sol-id"));
     const selectedSol = currentSols.find((sol) => sol.sol === solId);
     if (!selectedSol || savedSols.some((sol) => sol.sol === solId)) {
       return;
@@ -346,12 +355,12 @@ function initializeDashboard() {
   });
 
   savedList.addEventListener("click", (event) => {
-    const button = event.target.closest(".remove-sol-button");
-    if (!button) {
+    const button = event.target;
+    if (!button.classList.contains("remove-sol-button")) {
       return;
     }
 
-    const solId = Number(button.dataset.solId);
+    const solId = Number(button.getAttribute("data-sol-id"));
     const updatedSols = savedSols.filter((sol) => sol.sol !== solId);
     try {
       storeSavedSols(updatedSols);
@@ -395,10 +404,8 @@ function initializeComparison() {
   const previewTitle = document.getElementById("preview-title");
   const comparisonState = document.getElementById("comparison-state");
   const earthDateRange = document.getElementById("earth-date-range");
-  let latestRequest = 0;
 
   async function loadComparison() {
-    const requestId = ++latestRequest;
     const count = Number(period.value);
     let matchingDates = [];
     let startDate;
@@ -423,9 +430,6 @@ function initializeComparison() {
       }
 
       const sols = await fetchMarsWeather(count);
-      if (requestId !== latestRequest) {
-        return;
-      }
       if (sols.length === 0) {
         throw new Error("NASA returned no weather data.");
       }
@@ -450,9 +454,6 @@ function initializeComparison() {
         `Average high · ${sols.length} sols`,
       );
     } catch (error) {
-      if (requestId !== latestRequest) {
-        return;
-      }
       setText(status, "Mars weather could not be loaded.");
       setText(previewTitle, "Mars weather unavailable");
       setText(comparisonState, "ERROR");
@@ -461,9 +462,6 @@ function initializeComparison() {
       return;
     }
 
-    if (requestId !== latestRequest) {
-      return;
-    }
     if (earthDateRange) {
       earthDateRange.value = `${startDate} to ${endDate}`;
     }
@@ -471,9 +469,6 @@ function initializeComparison() {
 
     try {
       const earthDays = await fetchEarthWeather(startDate, endDate);
-      if (requestId !== latestRequest) {
-        return;
-      }
 
       const matchingEarthDays = earthDays.filter((day) =>
         matchingDates.includes(day.date),
@@ -510,9 +505,6 @@ function initializeComparison() {
         `Showing Toronto-area Earth weather and Mars observations from ${startDate} to ${endDate}.`,
       );
     } catch (error) {
-      if (requestId !== latestRequest) {
-        return;
-      }
       setText(status, "Mars data loaded, but Earth weather could not be loaded.");
       setText(document.getElementById("earth-temperature"), "--");
       setText(
