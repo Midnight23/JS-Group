@@ -3,6 +3,14 @@
 Josh Shears
 Praise Olaniyi
 
+## Project Ownership
+
+| Member | Files | Work completed |
+| --- | --- | --- |
+| Josh Shears | `api.js` | NASA Mars weather data and Open-Meteo Earth weather data functions. |
+| Praise Olaniyi | `mars-weather.html`, `compare.html`, `styles.css` | Page structure, forms, and shared visual design. |
+| Praise Olaniyi | `app.js` | Connects the API data to the pages, displays the weather, and reports loading errors. |
+
 ## Description
 
 A weather application for the planet Mars, tracking weather for the past 7 days.
