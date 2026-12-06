@@ -2,6 +2,41 @@
 
 import { fetchEarthWeather, fetchMarsWeather } from "./api.js";
 
+const SAVED_SOLS_KEY = "mars-weather-saved-sols";
+
+class WeatherReport {
+  constructor(sol) {
+    Object.assign(this, sol);
+  }
+
+  getTitle() {
+    return `Sol ${this.sol}`;
+  }
+}
+
+class SavedMarsReport extends WeatherReport {
+  getTitle() {
+    return `${super.getTitle()} · saved`;
+  }
+}
+
+function getSavedSols() {
+  const savedData = localStorage.getItem(SAVED_SOLS_KEY);
+  if (!savedData) {
+    return [];
+  }
+
+  const savedSols = JSON.parse(savedData);
+  if (!Array.isArray(savedSols)) {
+    throw new Error("Saved observations must be a list.");
+  }
+  return savedSols;
+}
+
+function storeSavedSols(savedSols) {
+  localStorage.setItem(SAVED_SOLS_KEY, JSON.stringify(savedSols));
+}
+
 function setText(element, value) {
   if (element) {
     element.textContent = value;
@@ -46,7 +81,7 @@ function addSolDetail(card, text, isDaylight) {
   card.appendChild(detail);
 }
 
-function renderSols(list, sols, unit) {
+function renderSols(list, sols, unit, savedSols) {
   clearSolList(list);
 
   sols.forEach((sol) => {
@@ -85,8 +120,65 @@ function renderSols(list, sols, unit) {
       true,
     );
 
+    const isSaved = savedSols.some((savedSol) => savedSol.sol === sol.sol);
+    const saveButton = document.createElement("button");
+    saveButton.className = "button save-sol-button";
+    saveButton.type = "button";
+    saveButton.dataset.solId = String(sol.sol);
+    saveButton.textContent = isSaved ? "Saved" : "Save sol";
+    saveButton.disabled = isSaved;
+    card.appendChild(saveButton);
+
     list.appendChild(card);
   });
+}
+
+function renderSavedSols(list, savedSols, unit, count, status) {
+  clearSolList(list);
+  setText(count, `${savedSols.length} saved`);
+
+  if (savedSols.length === 0) {
+    const emptyMessage = document.createElement("p");
+    emptyMessage.className = "saved-empty";
+    emptyMessage.textContent = "Saved observations will appear here.";
+    list.appendChild(emptyMessage);
+    return;
+  }
+
+  savedSols.forEach((savedSol) => {
+    const report = new SavedMarsReport(savedSol);
+    const card = document.createElement("article");
+    card.className = "sol-item";
+
+    const heading = document.createElement("h4");
+    heading.textContent = report.getTitle();
+    card.appendChild(heading);
+
+    const date = document.createElement("p");
+    date.className = "sol-date";
+    date.textContent = report.earthDate || "Earth date unavailable";
+    card.appendChild(date);
+
+    const temperature = document.createElement("p");
+    temperature.className = "sol-detail";
+    temperature.textContent = `Air: ${formatTemperaturePair(
+      report.airHigh,
+      report.airLow,
+      unit,
+    )}`;
+    card.appendChild(temperature);
+
+    const removeButton = document.createElement("button");
+    removeButton.className = "button remove-sol-button";
+    removeButton.type = "button";
+    removeButton.dataset.solId = String(report.sol);
+    removeButton.textContent = "Remove";
+    card.appendChild(removeButton);
+
+    list.appendChild(card);
+  });
+
+  setText(status, "Saved observations stay in this browser.");
 }
 
 function showDashboardError(message, list) {
@@ -113,7 +205,30 @@ function initializeDashboard() {
   const status = document.getElementById("weather-status");
   const errorMessage = document.getElementById("weather-error");
   const timelineTitle = document.getElementById("timeline-title");
+  const savedList = document.getElementById("saved-sol-list");
+  const savedCount = document.getElementById("saved-count");
+  const savedStatus = document.getElementById("saved-status");
+  let currentSols = [];
+  let savedSols = [];
   let latestRequest = 0;
+
+  try {
+    savedSols = getSavedSols();
+    renderSavedSols(
+      savedList,
+      savedSols,
+      unitSelect.value === "fahrenheit" ? "F" : "C",
+      savedCount,
+      savedStatus,
+    );
+  } catch (error) {
+    setText(
+      savedStatus,
+      `Saved observations could not be loaded: ${
+        error instanceof Error ? error.message : String(error)
+      }`,
+    );
+  }
 
   async function loadWeather() {
     const requestId = ++latestRequest;
@@ -143,6 +258,7 @@ function initializeDashboard() {
         throw new Error("NASA returned no weather data.");
       }
 
+      currentSols = sols;
       const latestSol = sols[0];
       setText(
         document.getElementById("air-summary"),
@@ -167,7 +283,7 @@ function initializeDashboard() {
         `Showing ${sols.length} recent sols. Latest: Sol ${latestSol.sol} (${latestSol.earthDate || "date unavailable"}).`,
       );
       setText(document.getElementById("data-state"), "DATA LOADED");
-      renderSols(list, sols, unit);
+      renderSols(list, sols, unit, savedSols);
     } catch (error) {
       if (requestId !== latestRequest) {
         return;
@@ -182,6 +298,86 @@ function initializeDashboard() {
   form.addEventListener("submit", (event) => {
     event.preventDefault();
     loadWeather();
+  });
+
+  form.addEventListener("change", loadWeather);
+
+  list.addEventListener("click", (event) => {
+    const button = event.target.closest(".save-sol-button");
+    if (!button) {
+      return;
+    }
+
+    const solId = Number(button.dataset.solId);
+    const selectedSol = currentSols.find((sol) => sol.sol === solId);
+    if (!selectedSol || savedSols.some((sol) => sol.sol === solId)) {
+      return;
+    }
+
+    const updatedSols = [
+      ...savedSols,
+      new SavedMarsReport({ ...selectedSol }),
+    ];
+    try {
+      storeSavedSols(updatedSols);
+      savedSols = updatedSols;
+      renderSavedSols(
+        savedList,
+        savedSols,
+        unitSelect.value === "fahrenheit" ? "F" : "C",
+        savedCount,
+        savedStatus,
+      );
+      renderSols(
+        list,
+        currentSols,
+        unitSelect.value === "fahrenheit" ? "F" : "C",
+        savedSols,
+      );
+      setText(savedStatus, `Sol ${solId} saved.`);
+    } catch (error) {
+      setText(
+        savedStatus,
+        `Could not save this observation: ${
+          error instanceof Error ? error.message : String(error)
+        }`,
+      );
+    }
+  });
+
+  savedList.addEventListener("click", (event) => {
+    const button = event.target.closest(".remove-sol-button");
+    if (!button) {
+      return;
+    }
+
+    const solId = Number(button.dataset.solId);
+    const updatedSols = savedSols.filter((sol) => sol.sol !== solId);
+    try {
+      storeSavedSols(updatedSols);
+      savedSols = updatedSols;
+      renderSavedSols(
+        savedList,
+        savedSols,
+        unitSelect.value === "fahrenheit" ? "F" : "C",
+        savedCount,
+        savedStatus,
+      );
+      renderSols(
+        list,
+        currentSols,
+        unitSelect.value === "fahrenheit" ? "F" : "C",
+        savedSols,
+      );
+      setText(savedStatus, `Sol ${solId} removed.`);
+    } catch (error) {
+      setText(
+        savedStatus,
+        `Could not remove this observation: ${
+          error instanceof Error ? error.message : String(error)
+        }`,
+      );
+    }
   });
 
   loadWeather();
@@ -334,6 +530,8 @@ function initializeComparison() {
     event.preventDefault();
     loadComparison();
   });
+
+  form.addEventListener("change", loadComparison);
 
   loadComparison();
 }
