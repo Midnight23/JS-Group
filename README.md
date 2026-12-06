@@ -44,17 +44,17 @@ o Collaboration: The code lives in a shared GitHub repository, with one file per
 
 ## API
 
-o NASA Curiosity (MSL) weather feed:
-https://mars.nasa.gov/rss/api/?feed=weather&category=msl&feedtype=json
+o NASA Curiosity (MSL) weather API:
+[NASA Mars weather feed](https://mars.nasa.gov/rss/api/?feed=weather&category=msl&feedtype=json)
 
 o Documentation:
-mars.nasa.gov/msl/weather
+[NASA MSL weather](https://mars.nasa.gov/msl/weather/)
 
-o Historical Earth weather (Open-Meteo):
-https://historical-forecast-api.open-meteo.com/v1/forecast
+o Historical Earth weather API (Open-Meteo):
+[Open-Meteo historical forecast API](https://historical-forecast-api.open-meteo.com/v1/forecast)
 
 o Documentation:
-https://open-meteo.com/en/docs/historical-forecast-api
+[Open-Meteo API documentation](https://open-meteo.com/en/docs/historical-forecast-api)
 
 The Earth API requires no key and currently uses fixed coordinates in the
 Toronto area. It requests the same calendar dates as the selected Mars sols.
