@@ -57,7 +57,7 @@ o Documentation:
 https://open-meteo.com/en/docs/historical-forecast-api
 
 The Earth API requires no key and currently uses fixed coordinates in the
-Toronto area. It requests the same calendar dates as the selected Mars sols.
+Toronto area. It also requests the same calendar dates as the selected Mars sols.
 
 ## Run locally
 
