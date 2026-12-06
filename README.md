@@ -41,3 +41,22 @@ https://mars.nasa.gov/rss/api/?feed=weather&category=msl&feedtype=json
 
 o Documentation:
 mars.nasa.gov/msl/weather
+
+o Historical Earth weather (Open-Meteo):
+https://historical-forecast-api.open-meteo.com/v1/forecast
+
+o Documentation:
+https://open-meteo.com/en/docs/historical-forecast-api
+
+The Earth API requires no key and currently uses fixed coordinates in the
+Toronto area. It requests the same calendar dates as the selected Mars sols.
+
+## Run locally
+
+Run `mars-weather.html` with the VS Code Live Server extension. The pages use
+JavaScript modules, so open them through Live Server instead of as local files:
+
+1. Open the project folder in VS Code.
+2. Right-click `mars-weather.html` and choose **Open with Live Server**.
+
+You can open `compare.html` the same way.
