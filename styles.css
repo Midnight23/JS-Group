@@ -446,8 +446,11 @@ h3 {
 }
 
 .earth-symbol {
-  color: #75b7c1;
-  font-size: 24px;
+  width: 19px;
+  height: 19px;
+  display: inline-block;
+  border-radius: 50%;
+  background-color: #75b7c1;
 }
 
 .mars-symbol {
@@ -513,8 +516,9 @@ h3 {
 }
 
 .comparison-divider {
-  color: #f09a6d;
-  font-size: 20px;
+  width: 1px;
+  height: 75px;
+  background-color: #f09a6d;
 }
 
 @media (max-width: 700px) {
