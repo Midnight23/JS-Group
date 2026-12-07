@@ -1,0 +1,102 @@
+<!-- Josh Shears -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mars Weather Station | Mars API</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="mars-weather.html" aria-label="Mars Weather Station home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>Mars Weather <strong>Station</strong></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="mars-weather.html">Sol report</a>
+          <a href="compare.html">Earth comparison</a>
+          <a href="rover.html">Mars rover</a>
+          <a class="active" href="mars-api.html" aria-current="page">Mars API</a>
+          <a href="earth-api.html">Earth API</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <span class="mission-tag"><span class="status-dot"></span> MSL · CURIOSITY</span>
+      </header>
+
+      <main>
+        <section class="comparison-hero">
+          <p class="eyebrow">DATA SOURCE 01</p>
+          <h1>The Mars<br /><span>weather feed.</span></h1>
+          <p class="hero-description">
+            Every sol card on this site comes from NASA's public Curiosity
+            weather feed. No account or API key is needed.
+          </p>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">HOW IT WORKS</p>
+              <h2>One request, one JSON file</h2>
+            </div>
+          </div>
+          <div class="prose">
+            <p>
+              <code>fetchMarsWeather()</code> in <code>api.js</code> sends a
+              single request to the NASA feed. The reply contains a
+              <code>soles</code> list with one entry per Martian day. The
+              function cleans each entry, sorts the list from newest to oldest,
+              and keeps the number of sols the visitor chose (3, 5 or 7).
+            </p>
+            <p>
+              If the request fails or NASA returns no data, the function throws
+              an error and the Sol report page shows a clear message instead of
+              empty cards. The report is only as current as NASA's feed.
+            </p>
+          </div>
+          <pre class="code-block"><code>https://mars.nasa.gov/rss/api/?feed=weather&amp;category=msl&amp;feedtype=json</code></pre>
+
+          <div class="data-table-wrap">
+            <table class="data-table">
+              <caption>Fields used from each sol in the NASA feed</caption>
+              <thead>
+                <tr>
+                  <th scope="col">NASA field</th>
+                  <th scope="col">Name in our code</th>
+                  <th scope="col">What it means</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>sol</code></td><td><code>sol</code></td><td>Martian day number</td></tr>
+                <tr><td><code>terrestrial_date</code></td><td><code>earthDate</code></td><td>Matching Earth calendar date</td></tr>
+                <tr><td><code>max_temp</code>, <code>min_temp</code></td><td><code>airHigh</code>, <code>airLow</code></td><td>Daily air temperature range (°C)</td></tr>
+                <tr><td><code>max_gts_temp</code>, <code>min_gts_temp</code></td><td><code>groundHigh</code>, <code>groundLow</code></td><td>Daily ground temperature range (°C)</td></tr>
+                <tr><td><code>pressure</code></td><td><code>pressure</code></td><td>Air pressure (Pa)</td></tr>
+                <tr><td><code>atmo_opacity</code></td><td><code>sky</code></td><td>Sky condition</td></tr>
+                <tr><td><code>local_uv_irradiance_index</code></td><td><code>uv</code></td><td>UV level</td></tr>
+                <tr><td><code>season</code></td><td><code>month</code></td><td>Martian month</td></tr>
+                <tr><td><code>sunrise</code>, <code>sunset</code></td><td><code>sunrise</code>, <code>sunset</code>, <code>daylight</code></td><td>Local times, plus the daylight length we calculate</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <p class="page-links">
+            <a href="mars-weather.html">See it on the Sol report</a>
+            <a href="earth-api.html">Next: the Earth weather API</a>
+          </p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>MARS WEATHER STATION</span>
+        <span>Curiosity Rover · Gale Crater</span>
+        <a href="https://mars.nasa.gov/msl/weather/" target="_blank" rel="noreferrer">
+          NASA mission information <span aria-hidden="true">↗</span>
+        </a>
+      </footer>
+    </div>
+  </body>
+</html>

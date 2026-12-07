@@ -1,0 +1,148 @@
+<!-- Praise Olaniyi -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mars Weather Station | Sol Report</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="mars-weather.html" aria-label="Mars Weather Station home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>Mars Weather <strong>Station</strong></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a class="active" href="mars-weather.html" aria-current="page">Sol report</a>
+          <a href="compare.html">Earth comparison</a>
+          <a href="rover.html">Mars rover</a>
+          <a href="mars-api.html">Mars API</a>
+          <a href="earth-api.html">Earth API</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <span class="mission-tag"><span class="status-dot"></span> MSL · CURIOSITY</span>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow">MARS WEATHER OBSERVATORY <span>—</span> GALE CRATER</p>
+            <h1>Another world.<br /><span>Every day.</span></h1>
+            <p class="hero-description">
+              Explore the latest seven-sol weather report recorded by NASA's
+              Curiosity rover.
+            </p>
+            <a class="text-link" href="#weather-report">
+              Explore the report <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+          <div class="planet-art">
+            <img class="planet-image" src="mars.jpg" alt="The planet Mars" />
+          </div>
+        </section>
+
+        <section class="report-section" id="weather-report">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">FIELD REPORT <span>·</span> MARS DAY (SOL)</p>
+              <h2>Recent conditions</h2>
+            </div>
+            <p class="section-note">Weather observations from Gale Crater</p>
+          </div>
+
+          <form id="weather-filters" class="filter-panel" action="mars-weather.html" method="get">
+            <div class="field-group">
+              <label for="sol-range">Report period</label>
+              <select id="sol-range" name="sol-range">
+                <option value="7" selected>Past 7 sols</option>
+                <option value="5">Past 5 sols</option>
+                <option value="3">Past 3 sols</option>
+              </select>
+            </div>
+            <div class="field-group">
+              <label for="temperature-unit">Temperature units</label>
+              <select id="temperature-unit" name="temperature-unit">
+                <option value="celsius" selected>Celsius (°C)</option>
+                <option value="fahrenheit">Fahrenheit (°F)</option>
+              </select>
+            </div>
+            <button class="button button-primary" type="submit">
+              Update report <span aria-hidden="true">↗</span>
+            </button>
+          </form>
+
+          <div class="weather-grid">
+            <article class="weather-card temperature-card">
+              <div class="card-topline">
+                <span class="card-label">AIR TEMPERATURE</span>
+                <span class="card-icon" aria-hidden="true">°</span>
+              </div>
+              <p class="metric-placeholder" id="air-summary">--</p>
+              <p class="card-footnote">Latest sol · high / low</p>
+            </article>
+            <article class="weather-card">
+              <div class="card-topline">
+                <span class="card-label">GROUND TEMPERATURE</span>
+                <span class="card-icon" aria-hidden="true">°</span>
+              </div>
+              <p class="metric-placeholder" id="ground-summary">--</p>
+              <p class="card-footnote">Latest sol · high / low</p>
+            </article>
+            <article class="weather-card">
+              <div class="card-topline">
+                <span class="card-label">AVERAGE PRESSURE</span>
+                <span class="card-icon" aria-hidden="true">⌁</span>
+              </div>
+              <p class="metric-placeholder" id="pressure-summary">--</p>
+              <p class="card-footnote" id="pressure-trend">Across the selected sols · Pa</p>
+            </article>
+          </div>
+
+          <section class="timeline-panel" aria-labelledby="timeline-title">
+            <div class="timeline-heading">
+              <div>
+                <p class="eyebrow">OBSERVATION LOG</p>
+                <h3 id="timeline-title">The last seven sols</h3>
+              </div>
+              <span class="data-badge">
+                <span class="status-dot"></span>
+                <span id="data-state">LOADING</span>
+              </span>
+            </div>
+            <div class="sol-list" id="sol-list" aria-label="Recent sol weather observations"></div>
+            <p class="timeline-help" id="weather-status" role="status" aria-live="polite">
+              Loading NASA weather data...
+            </p>
+            <p class="weather-error" id="weather-error" role="alert" hidden></p>
+          </section>
+
+          <section class="timeline-panel" aria-labelledby="saved-title">
+            <div class="timeline-heading">
+              <div>
+                <p class="eyebrow">YOUR WATCHLIST</p>
+                <h3 id="saved-title">Saved observations</h3>
+              </div>
+              <span class="data-badge" id="saved-count">0 saved</span>
+            </div>
+            <div class="sol-list" id="saved-sol-list" aria-label="Saved Mars observations"></div>
+            <p class="timeline-help" id="saved-status" role="status" aria-live="polite">
+              Saved observations stay in this browser.
+            </p>
+          </section>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>MARS WEATHER STATION</span>
+        <span>Curiosity Rover · Gale Crater</span>
+        <a href="https://mars.nasa.gov/msl/weather/" target="_blank" rel="noreferrer">
+          NASA mission information <span aria-hidden="true">↗</span>
+        </a>
+      </footer>
+    </div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

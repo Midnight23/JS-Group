@@ -1,0 +1,145 @@
+<!-- Josh Shears -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mars Weather Station | Mars Rover</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="mars-weather.html" aria-label="Mars Weather Station home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>Mars Weather <strong>Station</strong></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="mars-weather.html">Sol report</a>
+          <a href="compare.html">Earth comparison</a>
+          <a class="active" href="rover.html" aria-current="page">Mars rover</a>
+          <a href="mars-api.html">Mars API</a>
+          <a href="earth-api.html">Earth API</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <span class="mission-tag"><span class="status-dot"></span> MSL · CURIOSITY</span>
+      </header>
+
+      <main>
+        <section class="comparison-hero">
+          <p class="eyebrow">THE ROVER BEHIND THE DATA</p>
+          <h1>Meet<br /><span>Curiosity.</span></h1>
+          <p class="hero-description">
+            Curiosity is a car-sized NASA rover that has been exploring Gale
+            Crater since 2012. Its weather station is where every number on
+            this site comes from.
+          </p>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">MISSION FACTS</p>
+              <h2>Curiosity at a glance</h2>
+            </div>
+          </div>
+          <dl class="fact-list">
+            <div><dt>Launched</dt><dd>Nov 26, 2011</dd></div>
+            <div><dt>Landed</dt><dd>Aug 6, 2012</dd></div>
+            <div><dt>Landing site</dt><dd>Gale Crater</dd></div>
+            <div><dt>Wheels</dt><dd>6</dd></div>
+            <div><dt>Mass</dt><dd>about 899 kg</dd></div>
+            <div><dt>Power</dt><dd>Nuclear (MMRTG)</dd></div>
+          </dl>
+          <figure class="rover-figure">
+            <img src="mars.jpg" alt="The planet Mars" />
+            <figcaption>Mars, the planet Curiosity calls home.</figcaption>
+          </figure>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">WHAT IT DOES</p>
+              <h2>Why the rover is on Mars</h2>
+            </div>
+          </div>
+          <div class="info-grid">
+            <article class="info-card">
+              <h3>The mission</h3>
+              <p>
+                Curiosity is part of NASA's Mars Science Laboratory (MSL). Its
+                goal is to find out whether Mars once had conditions that could
+                support microbial life.
+              </p>
+            </article>
+            <article class="info-card">
+              <h3>The weather station</h3>
+              <p>
+                The Rover Environmental Monitoring Station (REMS) records air
+                and ground temperature, pressure, humidity and UV light. This
+                project turns that feed into a daily report.
+              </p>
+            </article>
+            <article class="info-card">
+              <h3>What is a sol?</h3>
+              <p>
+                A sol is one Martian day. It lasts about 24 hours and 39
+                minutes, so Mars dates and Earth dates drift apart over time.
+              </p>
+            </article>
+          </div>
+        </section>
+
+        <section class="content-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">SCIENCE PAYLOAD</p>
+              <h2>Ten instruments</h2>
+            </div>
+          </div>
+          <div class="info-grid">
+            <article class="info-card">
+              <h3>Cameras</h3>
+              <ul>
+                <li>Mastcam: colour photos and video</li>
+                <li>MAHLI: close-up rock imaging</li>
+                <li>MARDI: images during descent</li>
+              </ul>
+            </article>
+            <article class="info-card">
+              <h3>Chemistry</h3>
+              <ul>
+                <li>ChemCam: zaps rocks with a laser</li>
+                <li>APXS: measures elements in rock</li>
+                <li>CheMin: identifies minerals</li>
+                <li>SAM: analyses gases and organics</li>
+              </ul>
+            </article>
+            <article class="info-card">
+              <h3>Environment</h3>
+              <ul>
+                <li>REMS: weather station</li>
+                <li>RAD: measures radiation</li>
+                <li>DAN: looks for water below the surface</li>
+              </ul>
+            </article>
+          </div>
+          <p class="page-links">
+            <a href="mars-weather.html">See the latest sol report</a>
+            <a href="mars-api.html">How we get the data</a>
+          </p>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>MARS WEATHER STATION</span>
+        <span>Curiosity Rover · Gale Crater</span>
+        <a href="https://mars.nasa.gov/msl/weather/" target="_blank" rel="noreferrer">
+          NASA mission information <span aria-hidden="true">↗</span>
+        </a>
+      </footer>
+    </div>
+  </body>
+</html>

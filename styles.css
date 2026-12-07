@@ -1,0 +1,817 @@
+/* Praise Olaniyi */
+
+/* Praise Olaniyi */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background-color: #171717;
+  color: #f3f0e9;
+  font-family: Arial, sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.page-shell {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.site-header {
+  min-height: 75px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #383838;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #e5794b;
+  border-radius: 50%;
+  color: #f09a6d;
+}
+
+.brand strong {
+  color: #b7b7b7;
+  font-weight: normal;
+}
+
+.main-nav {
+  display: flex;
+  gap: 25px;
+}
+
+.main-nav a {
+  padding: 28px 0;
+  color: #b7b7b7;
+  font-size: 13px;
+}
+
+.main-nav a:hover,
+.main-nav a.active {
+  border-bottom: 2px solid #e5794b;
+  color: #ffffff;
+}
+
+.mission-tag,
+.data-badge {
+  color: #c1c1c1;
+  font-size: 10px;
+}
+
+.status-dot {
+  width: 7px;
+  height: 7px;
+  display: inline-block;
+  margin-right: 5px;
+  border-radius: 50%;
+  background-color: #e5794b;
+}
+
+.hero {
+  min-height: 350px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid #383838;
+}
+
+.hero-copy {
+  max-width: 550px;
+  padding: 45px 0;
+}
+
+.eyebrow {
+  color: #f09a6d;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+}
+
+.hero h1,
+.comparison-hero h1 {
+  margin-bottom: 15px;
+  font-size: 52px;
+  line-height: 1.05;
+}
+
+.hero h1 span,
+.comparison-hero h1 span {
+  color: #f09a6d;
+}
+
+.hero-description {
+  max-width: 420px;
+  color: #b7b7b7;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.text-link {
+  color: #ffffff;
+  font-size: 13px;
+}
+
+.text-link span {
+  margin-left: 6px;
+  color: #f09a6d;
+}
+
+.planet-art {
+  width: 240px;
+  height: 240px;
+  margin-right: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.planet-image {
+  width: 210px;
+  height: 210px;
+  object-fit: cover;
+  clip-path: circle(42% at center);
+}
+
+.report-section,
+.comparison-section {
+  padding: 45px 0 60px;
+}
+
+.section-heading,
+.timeline-heading,
+.preview-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.section-heading h2,
+.preview-heading h2 {
+  margin-bottom: 0;
+  font-size: 26px;
+}
+
+.section-note {
+  color: #b7b7b7;
+  font-size: 12px;
+}
+
+.filter-panel {
+  display: flex;
+  align-items: end;
+  gap: 15px;
+  margin: 25px 0 18px;
+  padding: 18px;
+  border: 1px solid #383838;
+  background-color: #202020;
+}
+
+.field-group {
+  flex: 1;
+}
+
+.field-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #d0d0d0;
+  font-size: 12px;
+}
+
+.field-group select,
+.field-group input {
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  border: 1px solid #555555;
+  background-color: #171717;
+  color: #f3f0e9;
+  font-size: 13px;
+}
+
+.field-group select:focus,
+.field-group input:focus {
+  outline: 2px solid #e5794b;
+}
+
+.field-group input::placeholder {
+  color: #999999;
+}
+
+.button {
+  min-height: 42px;
+  padding: 0 17px;
+  border: 0;
+  background-color: #e5794b;
+  color: #171717;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.button:hover {
+  background-color: #f09a6d;
+}
+
+.weather-grid {
+  display: flex;
+  gap: 14px;
+}
+
+.weather-card {
+  min-height: 145px;
+  flex: 1;
+  padding: 18px;
+  border: 1px solid #383838;
+  background-color: #202020;
+}
+
+.temperature-card {
+  border-top: 2px solid #e5794b;
+}
+
+.card-topline {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.card-label {
+  color: #b7b7b7;
+  font-size: 10px;
+}
+
+.card-icon {
+  color: #f09a6d;
+  font-size: 18px;
+}
+
+.metric-placeholder {
+  margin: 15px 0 4px;
+  font-size: 34px;
+}
+
+.metric-placeholder span {
+  color: #b7b7b7;
+  font-size: 14px;
+}
+
+.card-footnote,
+.timeline-help,
+.field-hint,
+.column-note {
+  color: #999999;
+  font-size: 11px;
+}
+
+.timeline-panel,
+.comparison-preview {
+  margin-top: 28px;
+  padding: 20px;
+  border: 1px solid #383838;
+  background-color: #202020;
+}
+
+.timeline-heading {
+  margin-bottom: 20px;
+}
+
+.timeline-heading h3 {
+  margin-bottom: 0;
+  font-size: 18px;
+}
+
+.sol-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+}
+
+.sol-item {
+  padding: 14px;
+  border: 1px solid #383838;
+  background-color: #292929;
+}
+
+.sol-item h4 {
+  margin: 0 0 5px;
+  font-size: 15px;
+}
+
+.sol-item .sol-date {
+  margin: 0 0 10px;
+  color: #b7b7b7;
+  font-size: 11px;
+}
+
+.sol-item .sol-detail {
+  margin: 6px 0;
+  color: #d0d0d0;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.sol-item .sol-daylight {
+  color: #999999;
+}
+
+.sol-item .button {
+  margin-top: 10px;
+}
+
+.sol-item .button:disabled {
+  background-color: #555555;
+  color: #d0d0d0;
+  cursor: default;
+}
+
+.saved-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  color: #999999;
+  font-size: 12px;
+}
+
+.column-title {
+  color: #b7b7b7;
+  font-size: 10px;
+}
+
+.weather-error {
+  color: #ff9a85;
+  font-size: 12px;
+}
+
+.site-footer {
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+  border-top: 1px solid #383838;
+  color: #999999;
+  font-size: 10px;
+}
+
+.site-footer a:hover {
+  color: #f09a6d;
+}
+
+.comparison-hero {
+  padding: 55px 0 40px;
+  border-bottom: 1px solid #383838;
+}
+
+.comparison-hero h1 {
+  font-size: 48px;
+}
+
+.comparison-hero .hero-description {
+  max-width: 520px;
+  margin-bottom: 0;
+}
+
+.comparison-section {
+  padding-top: 40px;
+}
+
+.comparison-form {
+  display: flex;
+  align-items: stretch;
+  gap: 15px;
+  flex-wrap: wrap;
+  margin-top: 25px;
+}
+
+.planet-choice {
+  min-width: 0;
+  flex: 1;
+  margin: 0;
+  padding: 20px;
+  border: 1px solid #383838;
+  background-color: #202020;
+}
+
+.planet-choice legend {
+  padding: 0 6px;
+  color: #c1c1c1;
+  font-size: 11px;
+}
+
+.step-number {
+  margin-right: 6px;
+  color: #f09a6d;
+}
+
+.planet-choice .field-group + .field-group {
+  margin-top: 17px;
+}
+
+.field-hint {
+  display: block;
+  margin-top: 6px;
+}
+
+.planet-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 22px;
+  padding-top: 15px;
+  border-top: 1px solid #383838;
+  color: #dddddd;
+  font-size: 11px;
+}
+
+.planet-label small {
+  display: block;
+  margin-top: 5px;
+  color: #999999;
+  font-size: 9px;
+}
+
+.earth-symbol {
+  color: #75b7c1;
+  font-size: 24px;
+}
+
+.mars-symbol {
+  width: 19px;
+  height: 19px;
+  display: inline-block;
+  border-radius: 50%;
+  background-color: #c65e40;
+}
+
+.versus {
+  display: flex;
+  align-items: center;
+  color: #999999;
+  font-size: 12px;
+}
+
+.form-actions {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.form-actions p {
+  color: #999999;
+  font-size: 11px;
+}
+
+.preview-heading h2 {
+  font-size: 20px;
+}
+
+.comparison-columns {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  margin-top: 22px;
+  padding-top: 20px;
+  border-top: 1px solid #383838;
+}
+
+.comparison-column {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.column-planet {
+  margin-bottom: 7px;
+}
+
+.comparison-column strong {
+  margin: 7px 0 0;
+  font-size: 38px;
+  font-weight: normal;
+}
+
+.comparison-column strong small {
+  color: #b7b7b7;
+  font-size: 18px;
+}
+
+.comparison-divider {
+  color: #f09a6d;
+  font-size: 20px;
+}
+
+@media (max-width: 700px) {
+  .page-shell {
+    width: 92%;
+  }
+
+  .site-header {
+    flex-wrap: wrap;
+    padding-top: 12px;
+  }
+
+  .main-nav {
+    order: 3;
+    width: 100%;
+    gap: 20px;
+  }
+
+  .main-nav a {
+    padding: 16px 0;
+  }
+
+  .hero {
+    min-height: 300px;
+  }
+
+  .hero h1,
+  .comparison-hero h1 {
+    font-size: 40px;
+  }
+
+  .planet-art {
+    width: 130px;
+    height: 130px;
+    margin-right: 0;
+  }
+
+  .planet-image {
+    width: 120px;
+    height: 120px;
+  }
+
+  .section-heading,
+  .timeline-heading,
+  .preview-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .filter-panel,
+  .weather-grid {
+    flex-direction: column;
+  }
+
+  .sol-list {
+    grid-template-columns: 1fr;
+  }
+
+  .planet-choice {
+    flex-basis: 100%;
+  }
+
+  .versus {
+    justify-content: center;
+  }
+
+  .site-footer {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    padding: 15px 0;
+  }
+}
+
+/* ==========================================================
+   Additional pages: rover, API documentation, contact
+   Josh Shears
+   ========================================================== */
+
+.main-nav {
+  flex-wrap: wrap;
+}
+
+.content-section {
+  padding: 40px 0 60px;
+}
+
+.content-section + .content-section {
+  padding-top: 0;
+}
+
+.prose {
+  max-width: 680px;
+}
+
+.prose p,
+.info-card p,
+.info-card li {
+  color: #d0d0d0;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+
+.info-card {
+  padding: 18px;
+  border: 1px solid #383838;
+  background-color: #202020;
+}
+
+.info-card h3 {
+  margin-bottom: 8px;
+  font-size: 16px;
+}
+
+.info-card ul,
+.info-card ol {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.fact-list {
+  margin: 22px 0 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.fact-list div {
+  padding: 14px 18px;
+  border: 1px solid #383838;
+  border-top: 2px solid #e5794b;
+  background-color: #202020;
+}
+
+.fact-list dt {
+  color: #999999;
+  font-size: 11px;
+}
+
+.fact-list dd {
+  margin: 6px 0 0;
+  font-size: 20px;
+}
+
+.rover-figure {
+  margin: 22px 0 0;
+}
+
+.rover-figure img {
+  width: 160px;
+  height: 160px;
+  object-fit: cover;
+  clip-path: circle(42% at center);
+}
+
+.rover-figure figcaption {
+  color: #999999;
+  font-size: 11px;
+}
+
+.data-table-wrap {
+  margin-top: 20px;
+  overflow-x: auto;
+}
+
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.data-table caption {
+  padding-bottom: 10px;
+  color: #b7b7b7;
+  font-size: 12px;
+  text-align: left;
+}
+
+.data-table th,
+.data-table td {
+  padding: 10px 12px;
+  border: 1px solid #383838;
+  text-align: left;
+  vertical-align: top;
+}
+
+.data-table th {
+  background-color: #292929;
+  color: #f09a6d;
+}
+
+.data-table td {
+  color: #d0d0d0;
+}
+
+code {
+  color: #f09a6d;
+  font-family: Consolas, monospace;
+  font-size: 12px;
+}
+
+.code-block {
+  margin: 20px 0 0;
+  padding: 16px;
+  overflow-x: auto;
+  border: 1px solid #383838;
+  background-color: #202020;
+}
+
+.code-block code {
+  color: #d0d0d0;
+  line-height: 1.6;
+}
+
+.page-links {
+  display: flex;
+  gap: 25px;
+  margin-top: 28px;
+  font-size: 13px;
+}
+
+.page-links a {
+  color: #f09a6d;
+}
+
+.page-links a:hover {
+  color: #ffffff;
+}
+
+/* Contact form */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  max-width: 680px;
+  margin-top: 25px;
+  padding: 22px;
+  border: 1px solid #383838;
+  background-color: #202020;
+}
+
+.field-group textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 8px 10px;
+  border: 1px solid #555555;
+  background-color: #171717;
+  color: #f3f0e9;
+  font-family: Arial, sans-serif;
+  font-size: 13px;
+  resize: vertical;
+}
+
+.field-group textarea:focus {
+  outline: 2px solid #e5794b;
+}
+
+.field-group.invalid input,
+.field-group.invalid select,
+.field-group.invalid textarea {
+  border-color: #ff9a85;
+}
+
+.field-error {
+  display: block;
+  min-height: 15px;
+  margin-top: 6px;
+  color: #ff9a85;
+  font-size: 11px;
+}
+
+.form-success {
+  color: #8fd694;
+  font-size: 13px;
+}
+
+@media (max-width: 700px) {
+  .page-links {
+    flex-direction: column;
+    gap: 10px;
+  }
+}

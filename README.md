@@ -5,11 +5,13 @@ Praise Olaniyi
 
 ## Project Ownership
 
-| Member | Files | Work completed |
-| --- | --- | --- |
-| Josh Shears | `api.js` | NASA Mars weather data and Open-Meteo Earth weather data functions. |
-| Praise Olaniyi | `mars-weather.html`, `compare.html`, `styles.css` | Page structure, forms, and shared visual design. |
-| Praise Olaniyi | `app.js` | Connects the APIs to the pages, displays weather, saves observations, handles errors, and defines the saved-report classes. |
+| Member         | Files                                             | Work completed                                                                                                              |
+| -------------- | ------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
+| Josh Shears    | `api.js`                                          | NASA Mars weather data and Open-Meteo Earth weather data functions.                                                         |
+| Josh Shears    | `rover.html`, `mars-api.html`, `earth-api.html`   | Mars rover page and documentation pages for the two APIs, each with an HTML table.                                          |
+| Josh Shears    | `contact.html`, `contact.js`                      | Contact form and its JavaScript validation (required fields, number in range, specific value).                              |
+| Praise Olaniyi | `mars-weather.html`, `compare.html`, `styles.css` | Page structure, forms, and shared visual design.                                                                            |
+| Praise Olaniyi | `app.js`                                          | Connects the APIs to the pages, displays weather, saves observations, handles errors, and defines the saved-report classes. |
 
 ## Description
 
@@ -30,7 +32,7 @@ o Put the code on GitHub, each member owns work they wrote
 
 ## Key Features
 
-o User Interface: A Mars sol report and an Earth comparison page. The report form lets users choose 3, 5, or 7 sols and Celsius or Fahrenheit.
+o User Interface: Six linked pages: Sol report, Earth comparison, Mars rover, Mars API, Earth API and Contact. The report form lets users choose 3, 5, or 7 sols and Celsius or Fahrenheit.
 
 o Core Functionalities: Observation cards show the sol number and Earth date, air and ground temperatures, pressure, sky condition, UV level, Martian month, sunrise and sunset, and daylight length.
 
@@ -50,10 +52,6 @@ o NASA Curiosity (MSL) weather API:
 o Documentation:
 [NASA MSL weather](https://mars.nasa.gov/msl/weather/)
 
-As of December 6, 2026, the latest observation available in the NASA feed is
-dated August 25, 2026. The app displays the latest observations provided by
-the feed, which may not be current.
-
 o Historical Earth weather API (Open-Meteo):
 [Open-Meteo historical forecast API](https://historical-forecast-api.open-meteo.com/v1/forecast)
 
@@ -71,4 +69,4 @@ JavaScript modules, so open them through Live Server instead of as local files:
 1. Open the project folder in VS Code.
 2. Right-click `mars-weather.html` and choose **Open with Live Server**.
 
-You can open `compare.html` the same way.
+You can open any of the other pages (`compare.html`, `rover.html`, `mars-api.html`, `earth-api.html`, `contact.html`) the same way.

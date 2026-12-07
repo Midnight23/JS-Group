@@ -1,0 +1,100 @@
+<!-- Josh Shears -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mars Weather Station | Contact</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="mars-weather.html" aria-label="Mars Weather Station home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>Mars Weather <strong>Station</strong></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="mars-weather.html">Sol report</a>
+          <a href="compare.html">Earth comparison</a>
+          <a href="rover.html">Mars rover</a>
+          <a href="mars-api.html">Mars API</a>
+          <a href="earth-api.html">Earth API</a>
+          <a class="active" href="contact.html" aria-current="page">Contact</a>
+        </nav>
+        <span class="mission-tag"><span class="status-dot"></span> MSL · CURIOSITY</span>
+      </header>
+
+      <main>
+        <section class="comparison-hero">
+          <p class="eyebrow">GET IN TOUCH</p>
+          <h1>Contact<br /><span>mission control.</span></h1>
+          <p class="hero-description">
+            Found a bug, have a question about the data, or want to suggest a
+            feature? Send us a message.
+          </p>
+        </section>
+
+        <section class="content-section">
+          <!-- The email field uses the built-in type="email" check from the browser.
+               Every other field is validated in contact.js. -->
+          <form id="contact-form" class="contact-form" action="contact.html" method="get">
+            <div class="field-group">
+              <label for="contact-name">Full name</label>
+              <input id="contact-name" name="contact-name" type="text" autocomplete="name" />
+              <span class="field-error" id="contact-name-error" aria-live="polite"></span>
+            </div>
+            <div class="field-group">
+              <label for="contact-email">Email address</label>
+              <input id="contact-email" name="contact-email" type="email" autocomplete="email" />
+              <span class="field-error" id="contact-email-error" aria-live="polite"></span>
+            </div>
+            <div class="field-group">
+              <label for="contact-topic">Topic</label>
+              <select id="contact-topic" name="contact-topic">
+                <option value="">Choose a topic</option>
+                <option value="bug">Report a problem</option>
+                <option value="data">Question about the data</option>
+                <option value="feature">Suggest a feature</option>
+                <option value="other">Something else</option>
+              </select>
+              <span class="field-error" id="contact-topic-error" aria-live="polite"></span>
+            </div>
+            <div class="field-group">
+              <label for="contact-sols">How many sols do you usually check?</label>
+              <input id="contact-sols" name="contact-sols" type="number" />
+              <span class="field-hint">Enter a number from 1 to 7.</span>
+              <span class="field-error" id="contact-sols-error" aria-live="polite"></span>
+            </div>
+            <div class="field-group">
+              <label for="contact-message">Message</label>
+              <textarea id="contact-message" name="contact-message"></textarea>
+              <span class="field-error" id="contact-message-error" aria-live="polite"></span>
+            </div>
+            <div class="field-group">
+              <label for="contact-check">Which planet is known as the Red Planet?</label>
+              <input id="contact-check" name="contact-check" type="text" autocomplete="off" />
+              <span class="field-error" id="contact-check-error" aria-live="polite"></span>
+            </div>
+            <div>
+              <button class="button button-primary" type="submit">
+                Send message <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <p class="form-success" id="contact-success" role="status" aria-live="polite" hidden></p>
+          </form>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>MARS WEATHER STATION</span>
+        <span>Curiosity Rover · Gale Crater</span>
+        <a href="https://mars.nasa.gov/msl/weather/" target="_blank" rel="noreferrer">
+          NASA mission information <span aria-hidden="true">↗</span>
+        </a>
+      </footer>
+    </div>
+    <script type="module" src="contact.js"></script>
+  </body>
+</html>

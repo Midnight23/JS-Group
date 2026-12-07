@@ -1,0 +1,155 @@
+<!-- Praise Olaniyi -->
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mars Weather Station | Earth Comparison</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="site-header">
+        <a class="brand" href="mars-weather.html" aria-label="Mars Weather Station home">
+          <span class="brand-mark" aria-hidden="true">M</span>
+          <span>Mars Weather <strong>Station</strong></span>
+        </a>
+        <nav class="main-nav" aria-label="Main navigation">
+          <a href="mars-weather.html">Sol report</a>
+          <a class="active" href="compare.html" aria-current="page">Earth comparison</a>
+          <a href="rover.html">Mars rover</a>
+          <a href="mars-api.html">Mars API</a>
+          <a href="earth-api.html">Earth API</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <span class="mission-tag"><span class="status-dot"></span> MSL · CURIOSITY</span>
+      </header>
+
+      <main>
+        <section class="comparison-hero">
+          <p class="eyebrow">TWO PLANETS <span>·</span> ONE ATMOSPHERE APART</p>
+          <h1>Put the weather<br /><span>in perspective.</span></h1>
+          <p class="hero-description">
+            Compare a Martian report period with historical Earth weather for
+            the Toronto area on the same dates.
+          </p>
+        </section>
+
+        <section class="comparison-section">
+          <div class="section-heading">
+            <div>
+              <p class="eyebrow">COMPARISON SETUP</p>
+              <h2>Choose your conditions</h2>
+            </div>
+            <p class="section-note">Earth weather uses the matching calendar dates</p>
+          </div>
+
+          <form id="comparison-form" class="comparison-form" action="compare.html" method="get">
+            <fieldset class="planet-choice">
+              <legend><span class="step-number">01</span> EARTH LOCATION</legend>
+              <div class="field-group">
+                <label for="earth-location">Earth location</label>
+                <input
+                  id="earth-location"
+                  name="earth-location"
+                  type="text"
+                  value="Toronto area, Ontario"
+                  readonly
+                />
+                <span class="field-hint">The current API uses fixed Toronto-area coordinates.</span>
+              </div>
+              <div class="field-group">
+                <label for="earth-date-range">Matching Earth dates</label>
+                <input
+                  id="earth-date-range"
+                  name="earth-date-range"
+                  type="text"
+                  value="Waiting for Mars dates"
+                  readonly
+                />
+                <span class="field-hint">Dates come from the selected Mars observations.</span>
+              </div>
+              <div class="planet-label earth-label">
+                <span class="earth-symbol" aria-hidden="true">◉</span>
+                <span>EARTH<small>TORONTO AREA</small></span>
+              </div>
+            </fieldset>
+
+            <div class="versus" aria-hidden="true"><span>VS</span></div>
+
+            <fieldset class="planet-choice mars-choice">
+              <legend><span class="step-number">02</span> MARS LOCATION</legend>
+              <div class="field-group">
+                <label for="mars-location">Rover station</label>
+                <select id="mars-location" name="mars-location">
+                  <option value="gale" selected>Gale Crater · Curiosity</option>
+                </select>
+                <span class="field-hint">Weather observations from NASA's MSL rover.</span>
+              </div>
+              <div class="field-group">
+                <label for="mars-period">Report period</label>
+                <select id="mars-period" name="mars-period">
+                  <option value="7" selected>Past 7 sols</option>
+                  <option value="5">Past 5 sols</option>
+                  <option value="3">Past 3 sols</option>
+                </select>
+              </div>
+              <div class="planet-label mars-label">
+                <span class="mars-symbol" aria-hidden="true"></span>
+                <span>MARS<small>GALE CRATER · 04°35′S</small></span>
+              </div>
+            </fieldset>
+
+            <div class="form-actions">
+              <p id="comparison-status" role="status" aria-live="polite">
+                Loading Mars weather data...
+              </p>
+              <button class="button button-primary" type="submit">
+                Prepare comparison <span aria-hidden="true">↗</span>
+              </button>
+            </div>
+            <p class="weather-error" id="comparison-error" role="alert" hidden></p>
+          </form>
+
+          <section class="comparison-preview" aria-labelledby="preview-title">
+            <div class="preview-heading">
+              <div>
+                <p class="eyebrow">SIDE-BY-SIDE VIEW</p>
+                <h2 id="preview-title">Loading Mars weather...</h2>
+              </div>
+              <span class="data-badge">
+                <span class="status-dot"></span>
+                <span id="comparison-state">LOADING</span>
+              </span>
+            </div>
+            <div class="comparison-columns">
+              <div class="comparison-column">
+                <span class="column-planet earth-symbol" aria-hidden="true">◉</span>
+                <span class="column-title">EARTH · TORONTO AREA</span>
+                <strong><span id="earth-temperature">--</span><small>°C</small></strong>
+                <span class="column-note" id="earth-temperature-note">Average high</span>
+              </div>
+              <div class="comparison-divider"><span>≠</span></div>
+              <div class="comparison-column">
+                <span class="column-planet mars-symbol" aria-hidden="true"></span>
+                <span class="column-title">MARS</span>
+                <strong><span id="mars-temperature">--</span><small>°C</small></strong>
+                <span class="column-note" id="mars-temperature-note">Average high</span>
+              </div>
+            </div>
+          </section>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <span>MARS WEATHER STATION</span>
+        <span>Curiosity Rover · Gale Crater</span>
+        <a href="https://mars.nasa.gov/msl/weather/" target="_blank" rel="noreferrer">
+          NASA mission information <span aria-hidden="true">↗</span>
+        </a>
+      </footer>
+    </div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
