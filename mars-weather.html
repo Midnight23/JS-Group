@@ -49,10 +49,10 @@
             <p class="section-note">Weather observations from Gale Crater</p>
           </div>
 
-          <form id="weather-filters" class="filter-panel" action="mars-weather.html" method="get">
+          <form id="weather-filters" class="filter-panel">
             <div class="field-group">
               <label for="sol-range">Report period</label>
-              <select id="sol-range" name="sol-range">
+              <select id="sol-range">
                 <option value="7" selected>Past 7 sols</option>
                 <option value="5">Past 5 sols</option>
                 <option value="3">Past 3 sols</option>
@@ -60,12 +60,12 @@
             </div>
             <div class="field-group">
               <label for="temperature-unit">Temperature units</label>
-              <select id="temperature-unit" name="temperature-unit">
+              <select id="temperature-unit">
                 <option value="celsius" selected>Celsius (°C)</option>
                 <option value="fahrenheit">Fahrenheit (°F)</option>
               </select>
             </div>
-            <button class="button button-primary" type="submit">
+            <button class="button" type="submit">
               Update report <span aria-hidden="true">↗</span>
             </button>
           </form>
