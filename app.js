@@ -523,7 +523,6 @@ function initializeComparison() {
     loadComparison();
   });
 
-  
   form.addEventListener("change", loadComparison);
 
   loadComparison();
