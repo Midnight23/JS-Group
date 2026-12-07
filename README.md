@@ -50,6 +50,10 @@ o NASA Curiosity (MSL) weather API:
 o Documentation:
 [NASA MSL weather](https://mars.nasa.gov/msl/weather/)
 
+As of December 6, 2026, the latest observation available in the NASA feed is
+dated August 25, 2026. The app displays the latest observations provided by
+the feed, which may not be current.
+
 o Historical Earth weather API (Open-Meteo):
 [Open-Meteo historical forecast API](https://historical-forecast-api.open-meteo.com/v1/forecast)
 
