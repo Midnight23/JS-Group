@@ -219,10 +219,6 @@ h3 {
   outline: 2px solid #e5794b;
 }
 
-.field-group input::placeholder {
-  color: #999999;
-}
-
 .button {
   min-height: 42px;
   padding: 0 17px;
@@ -273,11 +269,6 @@ h3 {
 .metric-placeholder {
   margin: 15px 0 4px;
   font-size: 34px;
-}
-
-.metric-placeholder span {
-  color: #b7b7b7;
-  font-size: 14px;
 }
 
 .card-footnote,
