@@ -41,14 +41,13 @@
             <p class="section-note">Earth weather uses the matching calendar dates</p>
           </div>
 
-          <form id="comparison-form" class="comparison-form" action="compare.html" method="get">
+          <form id="comparison-form" class="comparison-form">
             <fieldset class="planet-choice">
               <legend><span class="step-number">01</span> EARTH LOCATION</legend>
               <div class="field-group">
                 <label for="earth-location">Earth location</label>
                 <input
                   id="earth-location"
-                  name="earth-location"
                   type="text"
                   value="Toronto area, Ontario"
                   readonly
@@ -59,39 +58,41 @@
                 <label for="earth-date-range">Matching Earth dates</label>
                 <input
                   id="earth-date-range"
-                  name="earth-date-range"
                   type="text"
                   value="Waiting for Mars dates"
                   readonly
                 />
                 <span class="field-hint">Dates come from the selected Mars observations.</span>
               </div>
-              <div class="planet-label earth-label">
-                <span class="earth-symbol" aria-hidden="true">◉</span>
+              <div class="planet-label">
+                <span class="earth-symbol" aria-hidden="true"></span>
                 <span>EARTH<small>TORONTO AREA</small></span>
               </div>
             </fieldset>
 
             <div class="versus" aria-hidden="true"><span>VS</span></div>
 
-            <fieldset class="planet-choice mars-choice">
+            <fieldset class="planet-choice">
               <legend><span class="step-number">02</span> MARS LOCATION</legend>
               <div class="field-group">
-                <label for="mars-location">Rover station</label>
-                <select id="mars-location" name="mars-location">
-                  <option value="gale" selected>Gale Crater · Curiosity</option>
-                </select>
+                <label for="mars-station">Rover station</label>
+                <input
+                  id="mars-station"
+                  type="text"
+                  value="Gale Crater · Curiosity"
+                  readonly
+                />
                 <span class="field-hint">Weather observations from NASA's MSL rover.</span>
               </div>
               <div class="field-group">
                 <label for="mars-period">Report period</label>
-                <select id="mars-period" name="mars-period">
+                <select id="mars-period">
                   <option value="7" selected>Past 7 sols</option>
                   <option value="5">Past 5 sols</option>
                   <option value="3">Past 3 sols</option>
                 </select>
               </div>
-              <div class="planet-label mars-label">
+              <div class="planet-label">
                 <span class="mars-symbol" aria-hidden="true"></span>
                 <span>MARS<small>GALE CRATER · 04°35′S</small></span>
               </div>
@@ -101,7 +102,7 @@
               <p id="comparison-status" role="status" aria-live="polite">
                 Loading Mars weather data...
               </p>
-              <button class="button button-primary" type="submit">
+              <button class="button" type="submit">
                 Prepare comparison <span aria-hidden="true">↗</span>
               </button>
             </div>
@@ -121,12 +122,12 @@
             </div>
             <div class="comparison-columns">
               <div class="comparison-column">
-                <span class="column-planet earth-symbol" aria-hidden="true">◉</span>
+                <span class="column-planet earth-symbol" aria-hidden="true"></span>
                 <span class="column-title">EARTH · TORONTO AREA</span>
                 <strong><span id="earth-temperature">--</span><small>°C</small></strong>
                 <span class="column-note" id="earth-temperature-note">Average high</span>
               </div>
-              <div class="comparison-divider"><span>≠</span></div>
+              <div class="comparison-divider" aria-hidden="true"></div>
               <div class="comparison-column">
                 <span class="column-planet mars-symbol" aria-hidden="true"></span>
                 <span class="column-title">MARS</span>
