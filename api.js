@@ -71,10 +71,7 @@ export async function fetchMarsWeather(count = 7) {
       .sort((a, b) => b.sol - a.sol)
       .slice(0, count);
   } catch (error) {
-    throw new Error(
-      `Could not load Mars weather: ${error.message}`,
-      { cause: error },
-    );
+    throw new Error(`Could not load Mars weather: ${error.message}`);
   }
 }
 
@@ -105,9 +102,6 @@ export async function fetchEarthWeather(startDate, endDate) {
     }
     return days;
   } catch (error) {
-    throw new Error(
-      `Could not load Earth weather: ${error.message}`,
-      { cause: error },
-    );
+    throw new Error(`Could not load Earth weather: ${error.message}`);
   }
 }
